@@ -1,6 +1,7 @@
 "use client"
 
 import {
+  ChevronDownIcon,
   HeadphonesIcon,
   Maximize2Icon,
   Minimize2Icon,
@@ -53,7 +54,7 @@ import { cn } from "@/lib/utils"
 import { useI18n } from "@/i18n/provider"
 
 const windowActionButtonClass =
-  "size-8 rounded-full border-0 bg-transparent text-muted-foreground shadow-none hover:bg-foreground/[0.06] hover:text-foreground focus-visible:ring-primary/20 dark:hover:bg-white/10"
+  "size-9 rounded-full border-0 bg-transparent text-muted-foreground shadow-none hover:bg-foreground/[0.06] hover:text-foreground focus-visible:ring-primary/20 sm:size-8 dark:hover:bg-white/10"
 
 function WindowActionButton({
   className,
@@ -298,8 +299,8 @@ export function SupportChatShell() {
       style={{ "--primary": themeColor } as CSSProperties}
     >
       <section className="flex h-full w-full flex-col overflow-hidden bg-card text-card-foreground">
-        <header className="shrink-0 border-b border-border/70 bg-card/95 px-3 py-2 shadow-[0_1px_0_rgba(15,23,42,0.02)] backdrop-blur dark:border-border/60 dark:bg-card/90 sm:px-4">
-          <div className="flex min-w-0 items-center justify-between gap-3">
+        <header className="shrink-0 border-b border-border/70 bg-card/95 px-3 pt-[max(0.5rem,env(safe-area-inset-top))] pb-2 shadow-[0_1px_0_rgba(15,23,42,0.02)] backdrop-blur sm:px-4 sm:py-2 dark:border-border/60 dark:bg-card/90">
+          <div className="flex min-w-0 items-center justify-between gap-2 sm:gap-3">
             <div className="flex min-w-0 items-center gap-2.5">
               <div className="relative flex size-8 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary ring-1 ring-primary/15 dark:bg-primary/15 dark:ring-primary/25">
                 <HeadphonesIcon className="size-4" />
@@ -321,6 +322,9 @@ export function SupportChatShell() {
               </div>
             </div>
             <div className="flex shrink-0 items-center gap-0.5 sm:hidden">
+              {status !== "connected" ? (
+                <SupportChatConnectionStatus status={status} />
+              ) : null}
               {!isEmbedded && status !== "connected" ? (
                 <WindowActionButton
                   onClick={retry}
@@ -331,38 +335,39 @@ export function SupportChatShell() {
                 </WindowActionButton>
               ) : null}
               {isEmbedded ? (
-                <DropdownMenu>
-                  <DropdownMenuTrigger
-                    render={<WindowActionButton aria-label={t("supportChat.moreActions")} title={t("supportChat.moreActions")} />}
-                  >
-                    <MoreHorizontalIcon className="size-4" />
-                  </DropdownMenuTrigger>
-                  <DropdownMenuContent align="end" className="w-36">
-                    <DropdownMenuItem onClick={retry}>
-                      <RotateCwIcon className="size-4" />
-                      {t("supportChat.retry")}
-                    </DropdownMenuItem>
-                    <DropdownMenuItem onClick={handleMinimize}>
-                      <MinusIcon className="size-4" />
-                      {t("supportChat.minimize")}
-                    </DropdownMenuItem>
-                    <DropdownMenuItem onClick={handleToggleMaximize}>
-                      {isMaximized ? (
-                        <Minimize2Icon className="size-4" />
-                      ) : (
-                        <Maximize2Icon className="size-4" />
-                      )}
-                      {isMaximized ? t("supportChat.restoreWindow") : t("supportChat.maximize")}
-                    </DropdownMenuItem>
-                    <DropdownMenuItem
-                      variant="destructive"
-                      onClick={() => setIsCloseDialogOpen(true)}
+                <>
+                  <DropdownMenu>
+                    <DropdownMenuTrigger
+                      render={<WindowActionButton aria-label={t("supportChat.moreActions")} title={t("supportChat.moreActions")} />}
                     >
-                      <XIcon className="size-4" />
-                      {t("supportChat.closeWindow")}
-                    </DropdownMenuItem>
-                  </DropdownMenuContent>
-                </DropdownMenu>
+                      <MoreHorizontalIcon className="size-4" />
+                    </DropdownMenuTrigger>
+                    <DropdownMenuContent align="end" className="w-36">
+                      <DropdownMenuItem onClick={retry}>
+                        <RotateCwIcon className="size-4" />
+                        {t("supportChat.retry")}
+                      </DropdownMenuItem>
+                      <DropdownMenuItem onClick={handleMinimize}>
+                        <MinusIcon className="size-4" />
+                        {t("supportChat.minimize")}
+                      </DropdownMenuItem>
+                      <DropdownMenuItem
+                        variant="destructive"
+                        onClick={() => setIsCloseDialogOpen(true)}
+                      >
+                        <XIcon className="size-4" />
+                        {t("supportChat.closeWindow")}
+                      </DropdownMenuItem>
+                    </DropdownMenuContent>
+                  </DropdownMenu>
+                  <WindowActionButton
+                    onClick={handleMinimize}
+                    aria-label={t("supportChat.minimize")}
+                    title={t("supportChat.minimize")}
+                  >
+                    <ChevronDownIcon className="size-5" />
+                  </WindowActionButton>
+                </>
               ) : (
                 <WindowActionButton
                   onClick={() => setIsCloseDialogOpen(true)}
@@ -454,7 +459,7 @@ export function SupportChatShell() {
           }
         }}
       >
-        <DialogContent className="max-w-[320px]" showCloseButton={!isClosingConversation}>
+        <DialogContent className="w-[calc(100vw-2rem)] max-w-[320px]" showCloseButton={!isClosingConversation}>
           <DialogHeader>
             <DialogTitle>{t("supportChat.closeDialogTitle")}</DialogTitle>
             <DialogDescription className="text-xs leading-5">

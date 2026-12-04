@@ -126,7 +126,7 @@ export const SupportChatMessageList = forwardRef<SupportChatMessageListHandle, S
         ref={scrollerRef}
         className="flex min-h-0 flex-1"
         viewportClassName="bg-transparent"
-        contentClassName="gap-4 px-4 py-4"
+        contentClassName="gap-3 px-3 py-3 sm:gap-4 sm:px-4 sm:py-4"
         hasMoreOlder={hasMoreOlder}
         loadingOlder={loadingOlder}
         onLoadOlder={onLoadOlder}
@@ -230,7 +230,7 @@ function MessageFeedback({
         aria-label={t("supportChat.feedbackLike")}
         title={t("supportChat.feedbackLike")}
         onClick={() => void submit("like")}
-        className="rounded p-1 text-muted-foreground transition-colors hover:bg-muted hover:text-emerald-600 disabled:opacity-50"
+        className="rounded p-1.5 text-muted-foreground transition-colors hover:bg-muted hover:text-emerald-600 disabled:opacity-50 sm:p-1"
       >
         <ThumbsUpIcon className="size-3.5" />
       </button>
@@ -240,7 +240,7 @@ function MessageFeedback({
         aria-label={t("supportChat.feedbackDislike")}
         title={t("supportChat.feedbackDislike")}
         onClick={() => void submit("dislike")}
-        className="rounded p-1 text-muted-foreground transition-colors hover:bg-muted hover:text-rose-600 disabled:opacity-50"
+        className="rounded p-1.5 text-muted-foreground transition-colors hover:bg-muted hover:text-rose-600 disabled:opacity-50 sm:p-1"
       >
         <ThumbsDownIcon className="size-3.5" />
       </button>
@@ -314,7 +314,7 @@ const MessageItem = memo(
           align={isCustomer ? "end" : "start"}
           avatar={
             !isCustomer ? (
-              <Avatar className="size-8 shrink-0">
+              <Avatar className="size-7 shrink-0 sm:size-8">
                 {avatarSrc ? <AvatarImage src={avatarSrc} alt={senderName} /> : null}
                 <AvatarFallback
                   className={cn(
@@ -326,9 +326,9 @@ const MessageItem = memo(
                   )}
                 >
                   {isAi ? (
-                    <SparklesIcon className="size-4" aria-hidden="true" />
+                    <SparklesIcon className="size-3.5 sm:size-4" aria-hidden="true" />
                   ) : isAgent ? (
-                    <HeadphonesIcon className="size-4" aria-hidden="true" />
+                    <HeadphonesIcon className="size-3.5 sm:size-4" aria-hidden="true" />
                   ) : (
                     fallbackName || t("supportChat.customerFallback")
                   )}
@@ -336,7 +336,7 @@ const MessageItem = memo(
               </Avatar>
             ) : null
           }
-          contentClassName="max-w-[86%] gap-1.5"
+          contentClassName="min-w-0 max-w-[88%] gap-1.5 sm:max-w-[86%]"
           headerClassName="flex-wrap gap-x-2 gap-y-1 px-1 text-[11px]"
           header={
             <>

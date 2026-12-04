@@ -488,10 +488,10 @@ ${configLines.join(",\n")}
   return (
     <div className="min-h-svh bg-[#FAF9F6] text-stone-900 antialiased dark:bg-[#0D0E12] dark:text-stone-100">
       {/* -------------------------------------------------- 顶部极简演示控制条 */}
-      <div className="sticky top-0 z-40 border-b border-stone-800 bg-stone-950/95 text-stone-100 backdrop-blur-md">
-        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-2 px-4 py-2 sm:px-6">
-          <div className="flex flex-wrap items-center gap-2 sm:gap-3">
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-white/10 px-2.5 py-0.5 text-[11px] font-medium tracking-wide text-amber-300">
+      <div className="sticky top-0 z-40 border-b border-stone-800 bg-stone-950/95 pt-[env(safe-area-inset-top)] text-stone-100 backdrop-blur-md">
+        <div className="mx-auto flex max-w-7xl items-center justify-between gap-2 px-3 py-2 sm:flex-wrap sm:px-6">
+          <div className="flex min-w-0 items-center gap-2 sm:flex-wrap sm:gap-3">
+            <span className="hidden items-center gap-1.5 rounded-full bg-white/10 px-2.5 py-0.5 text-[11px] font-medium tracking-wide text-amber-300 sm:inline-flex">
               <span
                 className={cn(
                   "size-1.5 rounded-full",
@@ -501,7 +501,7 @@ ${configLines.join(",\n")}
               AI 客服演示沙盒
             </span>
 
-            <div className="flex items-center rounded-full bg-white/8 p-0.5">
+            <div className="flex items-center rounded-full bg-white/10 p-0.5">
               {DEMO_CHANNEL_PRESETS.map((preset) => {
                 const active = config.channelId.trim() === preset.id
                 return (
@@ -510,7 +510,7 @@ ${configLines.join(",\n")}
                     type="button"
                     onClick={() => void handleSwitchChannel(preset.id)}
                     className={cn(
-                      "rounded-full px-3 py-1 text-xs font-medium transition",
+                      "rounded-full px-2.5 py-1 text-[11px] font-medium whitespace-nowrap transition sm:px-3 sm:text-xs",
                       active
                         ? "bg-white text-stone-950 shadow-xs"
                         : "text-stone-300 hover:text-white"
@@ -524,26 +524,28 @@ ${configLines.join(",\n")}
             </div>
 
             {!DEMO_CHANNEL_PRESETS.some((p) => p.id === config.channelId.trim()) && config.channelId ? (
-              <span className="rounded-full border border-white/15 px-2.5 py-0.5 font-mono text-[11px] text-stone-300">
+              <span className="hidden rounded-full border border-white/15 px-2.5 py-0.5 font-mono text-[11px] text-stone-300 sm:inline-flex">
                 {config.channelId}
               </span>
             ) : null}
           </div>
 
-          <div className="flex items-center gap-1.5 sm:gap-2">
+          <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
             <button
               type="button"
               onClick={() => void handleOpenWidget()}
-              className="inline-flex items-center gap-1.5 rounded-full bg-amber-500 px-3 py-1 text-xs font-semibold text-stone-950 transition hover:bg-amber-400"
+              className="inline-flex items-center gap-1 rounded-full bg-amber-500 px-2.5 py-1 text-[11px] font-semibold whitespace-nowrap text-stone-950 transition hover:bg-amber-400 sm:gap-1.5 sm:px-3 sm:text-xs"
             >
               <MessageCircleIcon className="size-3.5" />
-              唤起客服
+              <span className="hidden sm:inline">唤起客服</span>
+              <span className="sm:hidden">客服</span>
             </button>
             <button
               type="button"
               onClick={() => void handleResetVisitorSession()}
               title="清除本地访客记录并重新开启新对话"
-              className="inline-flex items-center gap-1 rounded-full border border-white/15 bg-white/5 px-2.5 py-1 text-xs text-stone-200 transition hover:bg-white/15"
+              aria-label="开启新会话"
+              className="inline-flex items-center gap-1 rounded-full border border-white/15 bg-white/5 px-2 py-1 text-xs text-stone-200 transition hover:bg-white/15 sm:px-2.5"
             >
               <RotateCcwIcon className="size-3.5" />
               <span className="hidden md:inline">新会话</span>
@@ -551,10 +553,12 @@ ${configLines.join(",\n")}
             <button
               type="button"
               onClick={() => setDevSheetOpen(true)}
-              className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/5 px-2.5 py-1 text-xs text-stone-200 transition hover:bg-white/15"
+              aria-label="开发者配置"
+              className="inline-flex items-center gap-1 rounded-full border border-white/15 bg-white/5 px-2 py-1 text-[11px] whitespace-nowrap text-stone-200 transition hover:bg-white/15 sm:gap-1.5 sm:px-2.5 sm:text-xs"
             >
               <SlidersHorizontalIcon className="size-3.5" />
-              <span>开发者配置</span>
+              <span className="hidden sm:inline">开发者配置</span>
+              <span className="sm:hidden">配置</span>
             </button>
           </div>
         </div>
@@ -562,13 +566,13 @@ ${configLines.join(",\n")}
 
       {/* -------------------------------------------------- 栖光生活官网导航 */}
       <header className="border-b border-stone-200/80 bg-[#FAF9F6]/90 backdrop-blur-md dark:border-stone-800/80 dark:bg-[#0D0E12]/90">
-        <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6">
-          <div className="flex items-center gap-8">
-            <a href="#top" className="flex items-baseline gap-2">
-              <span className="text-lg font-semibold tracking-[0.18em] text-stone-950 dark:text-white">
+        <div className="mx-auto flex h-14 max-w-7xl items-center justify-between gap-2 px-4 sm:h-16 sm:px-6">
+          <div className="flex min-w-0 items-center gap-8">
+            <a href="#top" className="flex items-baseline gap-1.5 sm:gap-2">
+              <span className="text-base font-semibold tracking-[0.16em] text-stone-950 sm:text-lg sm:tracking-[0.18em] dark:text-white">
                 LUMIHOME
               </span>
-              <span className="text-xs font-medium tracking-widest text-stone-500 dark:text-stone-400">
+              <span className="text-[11px] font-medium tracking-widest text-stone-500 sm:text-xs dark:text-stone-400">
                 栖光生活
               </span>
             </a>
@@ -586,7 +590,7 @@ ${configLines.join(",\n")}
             </nav>
           </div>
 
-          <div className="flex items-center gap-2 sm:gap-3">
+          <div className="flex shrink-0 items-center gap-1.5 sm:gap-3">
             <span className="hidden rounded-full bg-amber-100/80 px-3 py-1 text-xs font-medium text-amber-900 lg:inline-flex dark:bg-amber-500/15 dark:text-amber-300">
               满 1000 减 100 · 满 2000 减 260 · 顺丰包邮
             </span>
@@ -594,11 +598,29 @@ ${configLines.join(",\n")}
             <button
               type="button"
               onClick={() => void handleOpenWidget()}
-              className="inline-flex items-center gap-1.5 rounded-full bg-stone-950 px-4 py-2 text-xs font-medium text-white transition hover:bg-stone-800 dark:bg-white dark:text-stone-950 dark:hover:bg-stone-200"
+              className="inline-flex items-center gap-1.5 rounded-full bg-stone-950 px-3 py-1.5 text-xs font-medium whitespace-nowrap text-white transition hover:bg-stone-800 sm:px-4 sm:py-2 dark:bg-white dark:text-stone-950 dark:hover:bg-stone-200"
             >
               <HeadphonesIcon className="size-3.5" />
               在线咨询
             </button>
+          </div>
+        </div>
+
+        {/* 移动端快捷锚点导航条 */}
+        <div className="border-t border-stone-200/70 md:hidden dark:border-stone-800/70">
+          <div className="flex items-center gap-4 overflow-x-auto px-4 py-2 text-xs text-stone-600 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden dark:text-stone-300">
+            <a href="#products" className="shrink-0 font-medium transition hover:text-stone-950 dark:hover:text-white">
+              全部商品
+            </a>
+            <a href="#orders" className="shrink-0 font-medium transition hover:text-stone-950 dark:hover:text-white">
+              我的订单
+            </a>
+            <a href="#service" className="shrink-0 font-medium transition hover:text-stone-950 dark:hover:text-white">
+              质保与企业采购
+            </a>
+            <span className="ml-auto shrink-0 rounded-full bg-amber-100/80 px-2.5 py-0.5 text-[11px] font-medium text-amber-900 dark:bg-amber-500/15 dark:text-amber-300">
+              满1000减100 · 顺丰包邮
+            </span>
           </div>
         </div>
       </header>
@@ -606,51 +628,51 @@ ${configLines.join(",\n")}
       <main id="top">
         {/* -------------------------------------------------- Editorial Hero */}
         <section className="relative overflow-hidden border-b border-stone-200/70 dark:border-stone-800/70">
-          <div className="mx-auto grid max-w-7xl items-center gap-10 px-4 py-12 sm:px-6 lg:grid-cols-[1.1fr_0.9fr] lg:py-16">
-            <div className="space-y-6">
-              <div className="inline-flex items-center gap-2 rounded-full border border-stone-200 bg-white px-3 py-1 text-xs font-medium text-stone-600 shadow-2xs dark:border-stone-800 dark:bg-stone-900 dark:text-stone-300">
-                <SparklesIcon className="size-3.5 text-amber-600 dark:text-amber-400" />
-                <span>{activePreset.heroKicker}</span>
+          <div className="mx-auto grid max-w-7xl items-center gap-7 px-4 py-8 sm:gap-10 sm:px-6 sm:py-12 lg:grid-cols-[1.1fr_0.9fr] lg:py-16">
+            <div className="min-w-0 space-y-4 sm:space-y-6">
+              <div className="inline-flex max-w-full items-center gap-1.5 rounded-full border border-stone-200 bg-white px-3 py-1 text-[11px] font-medium text-stone-600 shadow-2xs sm:gap-2 sm:text-xs dark:border-stone-800 dark:bg-stone-900 dark:text-stone-300">
+                <SparklesIcon className="size-3.5 shrink-0 text-amber-600 dark:text-amber-400" />
+                <span className="truncate">{activePreset.heroKicker}</span>
               </div>
 
-              <h1 className="text-3xl font-semibold tracking-tight text-stone-950 sm:text-4xl lg:text-[42px] lg:leading-[1.18] dark:text-white">
+              <h1 className="text-[26px] leading-[1.24] font-semibold tracking-tight text-stone-950 sm:text-4xl lg:text-[42px] lg:leading-[1.18] dark:text-white">
                 {activePreset.heroTitle}
               </h1>
 
-              <p className="max-w-xl text-sm leading-7 text-stone-600 sm:text-base dark:text-stone-300">
+              <p className="max-w-xl text-sm leading-6 text-stone-600 sm:text-base sm:leading-7 dark:text-stone-300">
                 {activePreset.heroSubtitle}
               </p>
 
-              <div className="flex flex-wrap items-center gap-3 pt-1">
+              <div className="grid grid-cols-2 gap-2.5 pt-1 sm:flex sm:flex-wrap sm:items-center sm:gap-3">
                 <button
                   type="button"
                   onClick={() => void handleOpenWidget()}
-                  className="inline-flex items-center gap-2 rounded-full bg-stone-950 px-6 py-3 text-sm font-medium text-white shadow-sm transition hover:bg-stone-800 dark:bg-white dark:text-stone-950 dark:hover:bg-stone-200"
+                  className="inline-flex items-center justify-center gap-1.5 rounded-full bg-stone-950 px-4 py-2.5 text-xs font-medium text-white shadow-sm transition hover:bg-stone-800 sm:gap-2 sm:px-6 sm:py-3 sm:text-sm dark:bg-white dark:text-stone-950 dark:hover:bg-stone-200"
                 >
-                  <MessageCircleIcon className="size-4" />
-                  {activePreset.heroPrimaryCta}
+                  <MessageCircleIcon className="size-4 shrink-0" />
+                  <span className="truncate">{activePreset.heroPrimaryCta}</span>
                 </button>
                 <a
                   href="#orders"
-                  className="inline-flex items-center gap-1.5 rounded-full border border-stone-300 bg-white px-5 py-3 text-sm font-medium text-stone-800 transition hover:border-stone-400 hover:bg-stone-50 dark:border-stone-700 dark:bg-stone-900 dark:text-stone-200 dark:hover:bg-stone-800"
+                  className="inline-flex items-center justify-center gap-1.5 rounded-full border border-stone-300 bg-white px-4 py-2.5 text-xs font-medium text-stone-800 transition hover:border-stone-400 hover:bg-stone-50 sm:px-5 sm:py-3 sm:text-sm dark:border-stone-700 dark:bg-stone-900 dark:text-stone-200 dark:hover:bg-stone-800"
                 >
-                  查看演示订单
-                  <ArrowRightIcon className="size-4" />
+                  <span>查看演示订单</span>
+                  <ArrowRightIcon className="size-3.5 shrink-0 sm:size-4" />
                 </a>
               </div>
 
               {/* 一键复制提问体验条 */}
-              <div className="pt-2">
-                <div className="mb-2.5 flex items-center gap-2 text-xs font-medium text-stone-500 dark:text-stone-400">
-                  <span>点击下方真实客户问题，自动复制并呼出右侧客服体验：</span>
+              <div className="pt-1 sm:pt-2">
+                <div className="mb-2 flex items-center gap-2 text-xs font-medium text-stone-500 sm:mb-2.5 dark:text-stone-400">
+                  <span>点击下方真实客户问题，自动复制并呼出客服体验：</span>
                 </div>
-                <div className="flex flex-wrap gap-2">
+                <div className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0 sm:pb-0">
                   {activePreset.suggestedPrompts.map((item) => (
                     <button
                       key={item.label}
                       type="button"
                       onClick={() => void handleAskPrompt(item.prompt)}
-                      className="group inline-flex items-center gap-1.5 rounded-full border border-stone-200/90 bg-white px-3.5 py-1.5 text-xs font-medium text-stone-700 transition hover:border-amber-500/60 hover:bg-amber-50/60 hover:text-stone-950 dark:border-stone-800 dark:bg-stone-900/90 dark:text-stone-300 dark:hover:border-amber-500/50 dark:hover:text-white"
+                      className="group inline-flex shrink-0 items-center gap-1.5 rounded-full border border-stone-200/90 bg-white px-3 py-1.5 text-xs font-medium whitespace-nowrap text-stone-700 transition hover:border-amber-500/60 hover:bg-amber-50/60 hover:text-stone-950 sm:px-3.5 dark:border-stone-800 dark:bg-stone-900/90 dark:text-stone-300 dark:hover:border-amber-500/50 dark:hover:text-white"
                     >
                       <span>{item.label}</span>
                       <ArrowUpRightIcon className="size-3 text-stone-400 transition group-hover:text-amber-600 dark:group-hover:text-amber-400" />
@@ -661,8 +683,8 @@ ${configLines.join(",\n")}
             </div>
 
             {/* Hero 棚拍主视觉 */}
-            <div className="relative">
-              <div className="overflow-hidden rounded-3xl border border-stone-200/80 bg-[#EFECE6] shadow-xl shadow-stone-900/5 dark:border-stone-800 dark:bg-stone-900">
+            <div className="relative min-w-0">
+              <div className="overflow-hidden rounded-2xl border border-stone-200/80 bg-[#EFECE6] shadow-xl shadow-stone-900/5 sm:rounded-3xl dark:border-stone-800 dark:bg-stone-900">
                 <img
                   src="/demo/lumihome/hero-coffee.jpg"
                   alt="栖光生活 Barista Pro 意式咖啡机清晨场景"
@@ -670,13 +692,13 @@ ${configLines.join(",\n")}
                 />
               </div>
 
-              <div className="mt-3 flex items-center justify-between rounded-2xl border border-stone-200/90 bg-white/95 px-4 py-3 shadow-md backdrop-blur-md sm:absolute sm:right-4 sm:bottom-4 sm:left-4 sm:mt-0 dark:border-stone-700/80 dark:bg-stone-950/90">
-                <div>
-                  <div className="flex items-center gap-2">
+              <div className="mt-3 flex items-center justify-between gap-3 rounded-2xl border border-stone-200/90 bg-white/95 px-3.5 py-3 shadow-md backdrop-blur-md sm:absolute sm:right-4 sm:bottom-4 sm:left-4 sm:mt-0 sm:px-4 dark:border-stone-700/80 dark:bg-stone-950/90">
+                <div className="min-w-0">
+                  <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
                     <span className="text-sm font-semibold text-stone-950 dark:text-white">
                       Barista Pro 研磨一体咖啡机
                     </span>
-                    <span className="rounded-full bg-amber-100 px-2 py-0.5 text-[11px] font-medium text-amber-800 dark:bg-amber-500/20 dark:text-amber-300">
+                    <span className="rounded-full bg-amber-100 px-2 py-0.5 text-[11px] font-medium whitespace-nowrap text-amber-800 dark:bg-amber-500/20 dark:text-amber-300">
                       满减到手 ¥2,039
                     </span>
                   </div>
@@ -692,7 +714,7 @@ ${configLines.join(",\n")}
                       "web-presale"
                     )
                   }
-                  className="shrink-0 rounded-full bg-stone-900 px-3.5 py-1.5 text-xs font-medium text-white transition hover:bg-stone-700 dark:bg-white dark:text-stone-950"
+                  className="shrink-0 rounded-full bg-stone-900 px-3.5 py-1.5 text-xs font-medium whitespace-nowrap text-white transition hover:bg-stone-700 dark:bg-white dark:text-stone-950"
                 >
                   问客服
                 </button>
@@ -702,21 +724,21 @@ ${configLines.join(",\n")}
         </section>
 
         {/* -------------------------------------------------- 商品橱窗 */}
-        <section id="products" className="mx-auto max-w-7xl px-4 py-14 sm:px-6">
+        <section id="products" className="mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-14">
           <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
             <div>
               <p className="text-xs font-semibold tracking-[0.16em] text-amber-700 uppercase dark:text-amber-400">
                 ALL PRODUCTS · REAL SKU INVENTORY
               </p>
-              <h2 className="mt-1.5 text-2xl font-semibold tracking-tight text-stone-950 dark:text-white">
+              <h2 className="mt-1.5 text-xl font-semibold tracking-tight text-stone-950 sm:text-2xl dark:text-white">
                 全系精选商品
               </h2>
-              <p className="mt-1 text-sm text-stone-500 dark:text-stone-400">
+              <p className="mt-1 text-xs leading-5 text-stone-500 sm:text-sm dark:text-stone-400">
                 页面每款 SKU、价格与库存状态（现货 / 低库存预警 / 断货补仓）均与后台知识库及 MCP 实时同步。
               </p>
             </div>
 
-            <div className="flex flex-wrap gap-1.5">
+            <div className="-mx-4 flex gap-1.5 overflow-x-auto px-4 pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0 sm:pb-0">
               {(
                 [
                   { id: "all", label: `全部 (${DEMO_PRODUCTS.length})` },
@@ -731,7 +753,7 @@ ${configLines.join(",\n")}
                   type="button"
                   onClick={() => setActiveCategory(tab.id)}
                   className={cn(
-                    "rounded-full px-3.5 py-1.5 text-xs font-medium transition",
+                    "shrink-0 rounded-full px-3.5 py-1.5 text-xs font-medium whitespace-nowrap transition",
                     activeCategory === tab.id
                       ? "bg-stone-950 text-white dark:bg-white dark:text-stone-950"
                       : "border border-stone-200 bg-white text-stone-600 hover:border-stone-300 hover:text-stone-950 dark:border-stone-800 dark:bg-stone-900 dark:text-stone-300"
@@ -743,7 +765,7 @@ ${configLines.join(",\n")}
             </div>
           </div>
 
-          <div className="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-6 grid grid-cols-1 gap-4 sm:mt-8 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3">
             {filteredProducts.map((product) => (
               <ProductCard
                 key={product.sku}
@@ -761,7 +783,7 @@ ${configLines.join(",\n")}
         {/* -------------------------------------------------- 我的演示订单专区 */}
         <section
           id="orders"
-          className="border-y border-stone-200/80 bg-white/80 py-14 dark:border-stone-800/80 dark:bg-stone-950/40"
+          className="border-y border-stone-200/80 bg-white/80 py-10 sm:py-14 dark:border-stone-800/80 dark:bg-stone-950/40"
         >
           <div className="mx-auto max-w-7xl px-4 sm:px-6">
             <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
@@ -769,24 +791,24 @@ ${configLines.join(",\n")}
                 <p className="text-xs font-semibold tracking-[0.16em] text-amber-700 uppercase dark:text-amber-400">
                   LIVE ORDER & LOGISTICS MCP SANDBOX
                 </p>
-                <h2 className="mt-1.5 text-2xl font-semibold tracking-tight text-stone-950 dark:text-white">
+                <h2 className="mt-1.5 text-xl font-semibold tracking-tight text-stone-950 sm:text-2xl dark:text-white">
                   模拟会员订单中心（售后与履约演示）
                 </h2>
-                <p className="mt-1 max-w-2xl text-sm text-stone-500 dark:text-stone-400">
+                <p className="mt-1 max-w-2xl text-xs leading-5 text-stone-500 sm:text-sm dark:text-stone-400">
                   以下 6 笔订单真实存在于后台数据库与 MCP 物流服务中。演示时无需背单号，直接点击「用此单测试客服」，即可体验 3 秒查单、物流异常建工单、7 天退换与超期守底线。
                 </p>
               </div>
               <button
                 type="button"
                 onClick={() => void handleSwitchChannel("web-aftersale", { openAfterMount: true })}
-                className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-amber-300 bg-amber-50 px-4 py-2 text-xs font-semibold text-amber-900 transition hover:bg-amber-100 dark:border-amber-500/30 dark:bg-amber-500/10 dark:text-amber-300"
+                className="inline-flex w-full shrink-0 items-center justify-center gap-1.5 rounded-full border border-amber-300 bg-amber-50 px-4 py-2.5 text-xs font-semibold text-amber-900 transition hover:bg-amber-100 sm:w-auto sm:py-2 dark:border-amber-500/30 dark:bg-amber-500/10 dark:text-amber-300"
               >
                 <HeadphonesIcon className="size-3.5" />
                 切换售后专家并打开浮窗
               </button>
             </div>
 
-            <div className="mt-8 grid grid-cols-1 gap-4 lg:grid-cols-2">
+            <div className="mt-6 grid grid-cols-1 gap-3.5 sm:mt-8 sm:gap-4 lg:grid-cols-2">
               {DEMO_ORDERS.map((order) => (
                 <OrderDemoCard
                   key={order.orderNo}
@@ -805,25 +827,25 @@ ${configLines.join(",\n")}
         </section>
 
         {/* -------------------------------------------------- 品牌服务保障带 */}
-        <section id="service" className="mx-auto max-w-7xl px-4 py-14 sm:px-6">
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <section id="service" className="mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-14">
+          <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
             <ServicePillar
-              icon={<TruckIcon className="size-5 text-amber-700 dark:text-amber-400" />}
+              icon={<TruckIcon className="size-4 text-amber-700 sm:size-5 dark:text-amber-400" />}
               title="16:00 前顺丰当日发"
               desc="上海 / 杭州双仓就近发运，全店主机默认顺丰包邮，江浙沪次日达。"
             />
             <ServicePillar
-              icon={<RefreshCwIcon className="size-5 text-amber-700 dark:text-amber-400" />}
+              icon={<RefreshCwIcon className="size-4 text-amber-700 sm:size-5 dark:text-amber-400" />}
               title="7 天无理由 + 15 天保价"
               desc="全店赠送最高 18 元退货运费险；签收 15 天内官方降价一键退差价。"
             />
             <ServicePillar
-              icon={<ShieldCheckIcon className="size-5 text-amber-700 dark:text-amber-400" />}
+              icon={<ShieldCheckIcon className="size-4 text-amber-700 sm:size-5 dark:text-amber-400" />}
               title="30 天换新 · 1 年整机质保"
               desc="30 天性能故障只换不修，核心电机/水泵 3 年质保，80% 异常支持 AI 1 分钟自查。"
             />
             <ServicePillar
-              icon={<Building2Icon className="size-5 text-amber-700 dark:text-amber-400" />}
+              icon={<Building2Icon className="size-4 text-amber-700 sm:size-5 dark:text-amber-400" />}
               title="企业团购 · 13% 数电专票"
               desc="满 10 台享 85~92 折企业价，支持对公打款、正式合同与免费机身激光刻字。"
             />
@@ -832,7 +854,7 @@ ${configLines.join(",\n")}
       </main>
 
       {/* -------------------------------------------------- 简洁页脚 */}
-      <footer className="border-t border-stone-200/80 bg-white/60 py-8 dark:border-stone-800/80 dark:bg-stone-950/60">
+      <footer className="border-t border-stone-200/80 bg-white/60 pt-8 pb-[max(6rem,calc(5rem+env(safe-area-inset-bottom)))] sm:py-8 dark:border-stone-800/80 dark:bg-stone-950/60">
         <div className="mx-auto flex max-w-7xl flex-col items-start justify-between gap-4 px-4 text-xs text-stone-500 sm:flex-row sm:items-center sm:px-6 dark:text-stone-400">
           <div className="space-y-1">
             <div className="font-semibold tracking-[0.16em] text-stone-800 dark:text-stone-200">
@@ -845,7 +867,7 @@ ${configLines.join(",\n")}
           <button
             type="button"
             onClick={() => setDevSheetOpen(true)}
-            className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-stone-300 bg-white px-3.5 py-1.5 font-medium text-stone-700 transition hover:border-stone-400 hover:text-stone-950 dark:border-stone-700 dark:bg-stone-900 dark:text-stone-200"
+            className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-stone-300 bg-white px-3.5 py-2 font-medium text-stone-700 transition hover:border-stone-400 hover:text-stone-950 sm:py-1.5 dark:border-stone-700 dark:bg-stone-900 dark:text-stone-200"
           >
             <Code2Icon className="size-3.5" />
             查看 SDK 接入代码与配置
@@ -859,7 +881,7 @@ ${configLines.join(",\n")}
           side="right"
           className="w-full overflow-y-auto border-l border-border bg-background p-0 sm:max-w-lg"
         >
-          <SheetHeader className="border-b border-border px-6 py-5">
+          <SheetHeader className="border-b border-border px-4 pt-[max(1.25rem,env(safe-area-inset-top))] pb-4 sm:px-6 sm:py-5">
             <SheetTitle className="flex items-center gap-2 text-base">
               <SlidersHorizontalIcon className="size-4 text-primary" />
               {t("widgetDemo.title")}
@@ -875,7 +897,7 @@ ${configLines.join(",\n")}
             </SheetDescription>
           </SheetHeader>
 
-          <div className="space-y-6 p-6">
+          <div className="space-y-6 p-4 pb-[calc(1.5rem+env(safe-area-inset-bottom))] sm:p-6">
             {/* 渠道与身份配置 */}
             <div className="space-y-4">
               <div className="text-xs font-semibold tracking-wider text-muted-foreground uppercase">
@@ -1169,7 +1191,7 @@ function ProductCard({
         ) : null}
       </div>
 
-      <div className="flex flex-1 flex-col p-5">
+      <div className="flex flex-1 flex-col p-4 sm:p-5">
         <div className="flex items-center justify-between gap-2">
           <span className="text-[11px] font-medium text-stone-500 dark:text-stone-400">
             {product.categoryLabel}
@@ -1259,16 +1281,16 @@ function OrderDemoCard({
   }
 
   return (
-    <div className="flex flex-col justify-between rounded-2xl border border-stone-200/90 bg-[#FAF9F6] p-5 transition hover:border-stone-300 dark:border-stone-800 dark:bg-stone-900/70 dark:hover:border-stone-700">
+    <div className="flex flex-col justify-between rounded-2xl border border-stone-200/90 bg-[#FAF9F6] p-4 transition hover:border-stone-300 sm:p-5 dark:border-stone-800 dark:bg-stone-900/70 dark:hover:border-stone-700">
       <div>
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <div className="flex items-center gap-2">
-            <span className="font-mono text-sm font-semibold text-stone-950 dark:text-white">
+          <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
+            <span className="font-mono text-xs font-semibold text-stone-950 sm:text-sm dark:text-white">
               {order.orderNo}
             </span>
             <span
               className={cn(
-                "rounded-full border px-2.5 py-0.5 text-[11px] font-medium",
+                "rounded-full border px-2 py-0.5 text-[11px] font-medium sm:px-2.5",
                 statusBadgeClass[order.status]
               )}
             >
@@ -1290,7 +1312,7 @@ function OrderDemoCard({
         <div className="mt-2 text-xs text-stone-600 dark:text-stone-300">{order.carrierNote}</div>
       </div>
 
-      <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-stone-200/80 pt-3.5 dark:border-stone-800">
+      <div className="mt-4 flex flex-col items-stretch justify-between gap-2.5 border-t border-stone-200/80 pt-3.5 sm:flex-row sm:items-center sm:gap-2 dark:border-stone-800">
         <span className="text-[11px] font-medium text-amber-800 dark:text-amber-300">
           {order.scenarioTag}
         </span>
@@ -1299,7 +1321,7 @@ function OrderDemoCard({
           <button
             type="button"
             onClick={onCopyOrderNo}
-            className="inline-flex items-center gap-1 rounded-full border border-stone-300 bg-white px-3 py-1.5 text-xs font-medium text-stone-700 transition hover:bg-stone-100 dark:border-stone-700 dark:bg-stone-950 dark:text-stone-200"
+            className="inline-flex flex-1 items-center justify-center gap-1 rounded-full border border-stone-300 bg-white px-3 py-2 text-xs font-medium text-stone-700 transition hover:bg-stone-100 sm:flex-none sm:py-1.5 dark:border-stone-700 dark:bg-stone-950 dark:text-stone-200"
           >
             {copied ? <CheckIcon className="size-3 text-emerald-600" /> : <CopyIcon className="size-3" />}
             复制单号
@@ -1307,7 +1329,7 @@ function OrderDemoCard({
           <button
             type="button"
             onClick={onTestOrder}
-            className="inline-flex items-center gap-1 rounded-full bg-stone-950 px-3.5 py-1.5 text-xs font-medium text-white transition hover:bg-amber-700 dark:bg-white dark:text-stone-950 dark:hover:bg-amber-400"
+            className="inline-flex flex-1 items-center justify-center gap-1 rounded-full bg-stone-950 px-3.5 py-2 text-xs font-medium text-white transition hover:bg-amber-700 sm:flex-none sm:py-1.5 dark:bg-white dark:text-stone-950 dark:hover:bg-amber-400"
           >
             <MessageCircleIcon className="size-3" />
             用此单测试客服
@@ -1328,12 +1350,16 @@ function ServicePillar({
   desc: string
 }) {
   return (
-    <div className="rounded-2xl border border-stone-200/80 bg-white p-5 dark:border-stone-800 dark:bg-stone-900/60">
-      <div className="flex size-10 items-center justify-center rounded-xl bg-amber-50 dark:bg-amber-500/15">
+    <div className="rounded-2xl border border-stone-200/80 bg-white p-3.5 sm:p-5 dark:border-stone-800 dark:bg-stone-900/60">
+      <div className="flex size-9 items-center justify-center rounded-xl bg-amber-50 sm:size-10 dark:bg-amber-500/15">
         {icon}
       </div>
-      <h3 className="mt-3.5 text-sm font-semibold text-stone-950 dark:text-white">{title}</h3>
-      <p className="mt-1.5 text-xs leading-5 text-stone-500 dark:text-stone-400">{desc}</p>
+      <h3 className="mt-3 text-xs font-semibold text-stone-950 sm:mt-3.5 sm:text-sm dark:text-white">
+        {title}
+      </h3>
+      <p className="mt-1 text-[11px] leading-4.5 text-stone-500 sm:mt-1.5 sm:text-xs sm:leading-5 dark:text-stone-400">
+        {desc}
+      </p>
     </div>
   )
 }

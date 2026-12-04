@@ -28,6 +28,7 @@ type WidgetState = {
   frameConfig: SupportChatRuntimeConfig | null
   frameUrl: URL | null
   animationDuration: number
+  previousBodyOverflow?: string | null
   listenerBound?: boolean
 }
 
@@ -246,6 +247,52 @@ type FrameMessage =
     }
   }
 
+  function isMobileViewport() {
+    return typeof window.innerWidth === "number" && window.innerWidth > 0 && window.innerWidth <= 640
+  }
+
+  function syncBodyScrollLock() {
+    if (!document.body?.style) {
+      return
+    }
+    const shouldLock = state.isOpen && (isMobileViewport() || state.isMaximized)
+    if (shouldLock) {
+      if (state.previousBodyOverflow === undefined || state.previousBodyOverflow === null) {
+        state.previousBodyOverflow = document.body.style.overflow || ""
+      }
+      document.body.style.overflow = "hidden"
+      return
+    }
+    if (state.previousBodyOverflow !== undefined && state.previousBodyOverflow !== null) {
+      document.body.style.overflow = state.previousBodyOverflow
+      state.previousBodyOverflow = null
+    }
+  }
+
+  function applyLauncherLayout() {
+    const button = state.button
+    const config = state.config
+    if (!button || !config) {
+      return
+    }
+    const mobile = isMobileViewport()
+    const size = mobile ? "54px" : "64px"
+    const edgeOffset = mobile ? "16px" : "24px"
+    const hideForMobileFullScreen = mobile && state.isOpen
+
+    button.style.width = size
+    button.style.height = size
+    button.style.gap = mobile ? "2px" : "4px"
+    button.style.font = mobile ? "600 11px/1 sans-serif" : "600 13px/1 sans-serif"
+    button.style.bottom = `max(${edgeOffset}, env(safe-area-inset-bottom))`
+    button.style.right =
+      config.position === "left" ? "" : `max(${edgeOffset}, env(safe-area-inset-right))`
+    button.style.left =
+      config.position === "left" ? `max(${edgeOffset}, env(safe-area-inset-left))` : ""
+    button.style.opacity = hideForMobileFullScreen ? "0" : "1"
+    button.style.pointerEvents = hideForMobileFullScreen ? "none" : "auto"
+  }
+
   function applyFrameLayout() {
     const frame = state.frame
     const config = state.config
@@ -253,17 +300,34 @@ type FrameMessage =
       return
     }
 
+    const mobile = isMobileViewport()
+
     frame.style.position = "fixed"
     frame.style.border = "0"
     frame.style.overflow = "hidden"
     frame.style.background = "#fff"
     frame.style.zIndex = "2147483000"
-    frame.style.boxShadow = "0 28px 80px rgba(15, 35, 65, 0.28)"
+    frame.style.boxShadow = mobile ? "none" : "0 28px 80px rgba(15, 35, 65, 0.28)"
     frame.style.willChange = "top,right,bottom,left,width,height,opacity,transform,border-radius"
     frame.style.transition =
       "top 260ms cubic-bezier(0.22, 1, 0.36, 1), right 260ms cubic-bezier(0.22, 1, 0.36, 1), bottom 260ms cubic-bezier(0.22, 1, 0.36, 1), left 260ms cubic-bezier(0.22, 1, 0.36, 1), width 260ms cubic-bezier(0.22, 1, 0.36, 1), height 260ms cubic-bezier(0.22, 1, 0.36, 1), opacity 220ms ease, transform 260ms cubic-bezier(0.22, 1, 0.36, 1), border-radius 260ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 260ms ease"
-    frame.style.transformOrigin =
-      config.position === "left" ? "left bottom" : "right bottom"
+    frame.style.transformOrigin = mobile
+      ? "center bottom"
+      : config.position === "left"
+        ? "left bottom"
+        : "right bottom"
+
+    if (mobile) {
+      frame.style.top = "0"
+      frame.style.right = "0"
+      frame.style.bottom = "0"
+      frame.style.left = "0"
+      frame.style.width = "100vw"
+      frame.style.maxWidth = "100vw"
+      frame.style.height = "100dvh"
+      frame.style.borderRadius = "0"
+      return
+    }
 
     if (state.isMaximized) {
       frame.style.top = "max(12px, env(safe-area-inset-top))"
@@ -325,10 +389,14 @@ type FrameMessage =
   function syncFrameVisibility() {
     const frame = state.frame
     if (!frame) {
+      applyLauncherLayout()
+      syncBodyScrollLock()
       return
     }
     clearFrameTimers()
     applyFrameLayout()
+    applyLauncherLayout()
+    syncBodyScrollLock()
     frame.style.display = "block"
 
     if (state.isOpen) {
@@ -382,6 +450,8 @@ type FrameMessage =
       state.isOpen = false
       state.isMaximized = false
       clearFrameTimers()
+      applyLauncherLayout()
+      syncBodyScrollLock()
     }, state.animationDuration)
   }
 
@@ -480,25 +550,19 @@ type FrameMessage =
     text.textContent = getLauncherText(config)
     text.style.display = "block"
     button.style.position = "fixed"
-    button.style.bottom = "24px"
-    button.style.right = config.position === "left" ? "" : "24px"
-    button.style.left = config.position === "left" ? "24px" : ""
     button.style.zIndex = "2147483000"
     button.style.display = "inline-flex"
     button.style.flexDirection = "column"
     button.style.alignItems = "center"
     button.style.justifyContent = "center"
-    button.style.gap = "4px"
-    button.style.width = "64px"
-    button.style.height = "64px"
     button.style.border = "0"
     button.style.borderRadius = "999px"
     button.style.padding = "0"
     button.style.background = config.themeColor || "#0f6cbd"
     button.style.color = "#fff"
-    button.style.font = "600 13px/1 sans-serif"
     button.style.boxShadow = "0 18px 40px rgba(15, 35, 65, 0.24)"
     button.style.cursor = "pointer"
+    button.style.transition = "opacity 180ms ease, transform 180ms ease"
     button.appendChild(icon)
     button.appendChild(text)
 
@@ -514,6 +578,7 @@ type FrameMessage =
 
     document.body.appendChild(button)
     state.button = button
+    applyLauncherLayout()
     return button
   }
 
@@ -561,6 +626,7 @@ type FrameMessage =
     state.configLoading = false
     state.frameConfig = null
     state.frameUrl = null
+    syncBodyScrollLock()
   }
 
   function openWidget() {
@@ -599,8 +665,17 @@ type FrameMessage =
     },
   } satisfies AgentDeskWidget
 
+  function handleViewportResize() {
+    applyLauncherLayout()
+    if (state.frame) {
+      applyFrameLayout()
+    }
+    syncBodyScrollLock()
+  }
+
   if (!state.listenerBound) {
     window.addEventListener("message", handleWindowMessage)
+    window.addEventListener("resize", handleViewportResize)
     state.listenerBound = true
   }
 

@@ -405,7 +405,7 @@ export function SharedMessageEditor({
               disabled={disabled || isUploading}
               aria-label={t("conversation.send")}
               title={t("conversation.send")}
-              className="bg-primary text-white shadow-[0_10px_20px_color-mix(in_srgb,var(--primary)_24%,transparent)] hover:bg-primary hover:brightness-105"
+              className="size-9 bg-primary text-white shadow-[0_10px_20px_color-mix(in_srgb,var(--primary)_24%,transparent)] hover:bg-primary hover:brightness-105 sm:size-8"
             >
               <SendHorizonalIcon />
             </Button>
@@ -427,7 +427,7 @@ export function SharedMessageEditor({
 
   if (isCustomer) {
     return (
-      <div className="px-3 pt-2 pb-3">
+      <div className="px-2.5 pt-1.5 pb-2.5 sm:px-3 sm:pt-2 sm:pb-3">
         <div className="rounded-xl border border-border bg-background p-2 shadow-[0_8px_24px_rgba(15,23,42,0.05)] dark:shadow-none">
           {editorContent}
         </div>
@@ -446,21 +446,21 @@ export function SharedMessageEditor({
 
 function getEditorClassName(variant: SharedMessageEditorVariant) {
   if (variant === "customer") {
-    return "agent-desk-scrollbar min-h-12 max-h-40 overflow-y-auto px-1.5 py-1 text-sm leading-6 text-foreground outline-none [&_p]:m-0 [&_p+*]:mt-2 [&_.agent-desk-editor-image-wrap]:my-2 [&_.agent-desk-editor-image]:max-h-64 [&_.agent-desk-editor-image]:max-w-full [&_.agent-desk-editor-image]:rounded-lg [&_.agent-desk-editor-image]:object-contain [&_.agent-desk-editor-image-wrap-uploading_.agent-desk-editor-image]:opacity-55"
+    return "agent-desk-scrollbar min-h-10 max-h-28 overflow-y-auto px-1.5 py-1 text-base leading-6 text-foreground outline-none sm:min-h-12 sm:max-h-40 sm:text-sm [&_p]:m-0 [&_p+*]:mt-2 [&_.agent-desk-editor-image-wrap]:my-2 [&_.agent-desk-editor-image]:max-h-64 [&_.agent-desk-editor-image]:max-w-full [&_.agent-desk-editor-image]:rounded-lg [&_.agent-desk-editor-image]:object-contain [&_.agent-desk-editor-image-wrap-uploading_.agent-desk-editor-image]:opacity-55"
   }
   return "h-full min-h-12 max-h-[20vh] overflow-y-auto px-1.5 py-1 text-sm leading-6 text-foreground outline-none sm:max-h-none [&_.ProseMirror-focused]:outline-none [&_p]:m-0 [&_p+.agent-desk-editor-image-wrap]:mt-2 [&_.agent-desk-editor-image-wrap]:my-2 [&_.agent-desk-editor-image]:max-h-64 [&_.agent-desk-editor-image]:max-w-full [&_.agent-desk-editor-image]:rounded-md [&_.agent-desk-editor-image]:object-contain [&_.agent-desk-editor-image-wrap-uploading_.agent-desk-editor-image]:opacity-55 [&_p.is-editor-empty:first-child]:before:text-muted-foreground"
 }
 
 function getToolbarClassName(variant: SharedMessageEditorVariant) {
   if (variant === "customer") {
-    return "mt-2 flex items-center justify-between"
+    return "mt-1.5 flex items-center justify-between sm:mt-2"
   }
   return "flex items-center justify-between rounded-b-sm border-t border-border bg-card px-2 pt-1 pb-2"
 }
 
 function getIconButtonClassName(variant: SharedMessageEditorVariant) {
   if (variant === "customer") {
-    return "text-muted-foreground hover:bg-muted hover:text-foreground"
+    return "size-9 text-muted-foreground hover:bg-muted hover:text-foreground sm:size-8"
   }
   return "size-8"
 }

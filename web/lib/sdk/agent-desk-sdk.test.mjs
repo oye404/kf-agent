@@ -176,3 +176,36 @@ test("chat iframe layout uses dynamic viewport height for iOS browser chrome", a
   assert.match(frame.style.maxWidth, /100vw/)
   assert.equal(frame.style.borderRadius, "18px")
 })
+
+test("mobile viewport opens chat iframe full-screen and hides launcher", async () => {
+  const sandbox = await loadSdk({
+    channelId: "ch_1",
+    baseUrl: "https://api.example",
+  })
+  sandbox.window.innerWidth = 390
+  await flushPromises()
+  const launcher = sandbox.document.body.children.find(
+    (child) => child.dataset.agentDeskWidget === "launcher"
+  )
+
+  assert.ok(launcher)
+  launcher.click()
+  await flushPromises()
+
+  const frame = sandbox.document.body.children.find(
+    (child) => child.dataset.agentDeskWidget === "frame"
+  )
+
+  assert.ok(frame)
+  assert.equal(frame.style.top, "0")
+  assert.equal(frame.style.left, "0")
+  assert.equal(frame.style.width, "100vw")
+  assert.equal(frame.style.height, "100dvh")
+  assert.equal(frame.style.borderRadius, "0")
+  assert.equal(launcher.style.opacity, "0")
+  assert.equal(sandbox.document.body.style.overflow, "hidden")
+
+  sandbox.window.AgentDeskWidget.close()
+  assert.equal(launcher.style.opacity, "1")
+  assert.equal(sandbox.document.body.style.overflow, "")
+})
