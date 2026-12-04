@@ -1,0 +1,251 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+/* ============================================================
+   Surfaces — Warm Executive Brand Theme (aligned with LUMIHOME)
+   ============================================================ */
+
+:root {
+  --radius: 0.625rem;
+  --background: #faf9f6;
+  --foreground: #18181b;
+  --card: #ffffff;
+  --card-foreground: #18181b;
+  --popover: #ffffff;
+  --popover-foreground: #18181b;
+  --secondary: #f3f0ea;
+  --secondary-foreground: #92400e;
+  --muted: #f4f2ec;
+  --muted-foreground: #71717a;
+  --accent: #f6efe4;
+  --accent-foreground: #92400e;
+  --destructive: #dc2626;
+  --border: #e7e4dc;
+  --input: #e2dfd7;
+  --sidebar: #f5f3ee;
+  --sidebar-foreground: #27272a;
+  --sidebar-accent: #ebe6dc;
+  --sidebar-accent-foreground: #18181b;
+  --sidebar-border: #e6e2d8;
+
+  /* plain = 栖光暖金（默认品牌色） */
+  --primary: #b45309;
+  --primary-foreground: #ffffff;
+  --ring: #d97706;
+  --chart-1: #c2651a;
+  --chart-2: #15803d;
+  --chart-3: #18181b;
+  --chart-4: #6d28d9;
+  --chart-5: #0284c7;
+  --sidebar-primary: #18181b;
+  --sidebar-primary-foreground: #faf9f6;
+  --sidebar-ring: #d97706;
+}
+
+.dark {
+  --background: #0c0c0e;
+  --foreground: #f4f4f5;
+  --card: #141417;
+  --card-foreground: #f4f4f5;
+  --popover: #18181c;
+  --popover-foreground: #f4f4f5;
+  --secondary: #1f1e22;
+  --secondary-foreground: #fbbf24;
+  --muted: #1b1b1f;
+  --muted-foreground: #a1a1aa;
+  --accent: #27221c;
+  --accent-foreground: #fcd34d;
+  --destructive: #ef4444;
+  --border: #27262b;
+  --input: #2e2d33;
+  --sidebar: #101013;
+  --sidebar-foreground: #d4d4d8;
+  --sidebar-accent: #1d1c21;
+  --sidebar-accent-foreground: #fafafa;
+  --sidebar-border: #222126;
+
+  /* plain = 栖光暖金（暗黑模式） */
+  --primary: #d97706;
+  --primary-foreground: #ffffff;
+  --ring: #f59e0b;
+  --chart-1: #f59e0b;
+  --chart-2: #34d399;
+  --chart-3: #e4e4e7;
+  --chart-4: #a78bfa;
+  --chart-5: #38bdf8;
+  --sidebar-primary: #f59e0b;
+  --sidebar-primary-foreground: #0c0c0e;
+  --sidebar-ring: #f59e0b;
+}
+
+/* ============================================================
+   Palette: blue — 星轨蓝
+   ============================================================ */
+
+:root[data-palette="blue"] {
+  --secondary-foreground: #2569c4;
+  --accent-foreground: #2569c4;
+  --sidebar-accent-foreground: #2569c4;
+  --primary: #2f7fe8;
+  --primary-foreground: #ffffff;
+  --ring: #4c9aff;
+  --chart-1: #2f7fe8;
+  --chart-2: #2bae8e;
+  --chart-3: #e8932c;
+  --chart-4: #d9588e;
+  --chart-5: #8b7be8;
+  --sidebar-primary: #2f7fe8;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-ring: #4c9aff;
+}
+
+.dark[data-palette="blue"] {
+  --secondary-foreground: #9cc6ff;
+  --accent-foreground: #9cc6ff;
+  --sidebar-accent-foreground: #9cc6ff;
+  --primary: #4c9aff;
+  --primary-foreground: #ffffff;
+  --ring: #4c9aff;
+  --chart-1: #4c9aff;
+  --chart-2: #2dd4bf;
+  --chart-3: #f5a524;
+  --chart-4: #f472b6;
+  --chart-5: #a78bfa;
+  --sidebar-primary: #4c9aff;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-ring: #4c9aff;
+}
+
+/* ============================================================
+   Palette: green — 极光青
+   ============================================================ */
+
+:root[data-palette="green"] {
+  --secondary-foreground: #0b756c;
+  --accent-foreground: #0b756c;
+  --sidebar-accent-foreground: #0b756c;
+  --primary: #0e9387;
+  --primary-foreground: #ffffff;
+  --ring: #12a99b;
+  --chart-1: #0e9387;
+  --chart-2: #3b82f6;
+  --chart-3: #e8932c;
+  --chart-4: #d9588e;
+  --chart-5: #8b7be8;
+  --sidebar-primary: #0e9387;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-ring: #12a99b;
+}
+
+.dark[data-palette="green"] {
+  --secondary-foreground: #7fe8da;
+  --accent-foreground: #7fe8da;
+  --sidebar-accent-foreground: #7fe8da;
+  --primary: #2dd4bf;
+  --primary-foreground: #06201c;
+  --ring: #2dd4bf;
+  --chart-1: #2dd4bf;
+  --chart-2: #60a5fa;
+  --chart-3: #f5a524;
+  --chart-4: #f472b6;
+  --chart-5: #a78bfa;
+  --sidebar-primary: #2dd4bf;
+  --sidebar-primary-foreground: #06201c;
+  --sidebar-ring: #2dd4bf;
+}
+
+/* ============================================================
+   Palette: gray — 石墨灰
+   ============================================================ */
+
+:root[data-palette="gray"] {
+  --secondary-foreground: #46526a;
+  --accent-foreground: #46526a;
+  --sidebar-accent-foreground: #46526a;
+  --primary: #5a677d;
+  --primary-foreground: #ffffff;
+  --ring: #7a879e;
+  --chart-1: #5a677d;
+  --chart-2: #7c6cff;
+  --chart-3: #e8932c;
+  --chart-4: #2bae8e;
+  --chart-5: #d9588e;
+  --sidebar-primary: #5a677d;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-ring: #7a879e;
+}
+
+.dark[data-palette="gray"] {
+  --secondary-foreground: #c2cbd9;
+  --accent-foreground: #c2cbd9;
+  --sidebar-accent-foreground: #c2cbd9;
+  --primary: #9aa6bc;
+  --primary-foreground: #12151e;
+  --ring: #9aa6bc;
+  --chart-1: #9aa6bc;
+  --chart-2: #7c6cff;
+  --chart-3: #f5a524;
+  --chart-4: #2dd4bf;
+  --chart-5: #f472b6;
+  --sidebar-primary: #9aa6bc;
+  --sidebar-primary-foreground: #12151e;
+  --sidebar-ring: #9aa6bc;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+  html {
+    @apply font-sans;
+  }
+}

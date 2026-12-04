@@ -1,0 +1,53 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+build/
+dist/
+.venv/
+venv/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Environment
+.env
+.env.local
+
+# WorkBuddy (project-local agent state, logs, memory)
+.workbuddy/
+
+# Backups
+*.backup-*.tar.gz
+.backup-*.tar.gz
+
+# Database
+*.db
+*.sqlite3
+data/
+
+# Frontend
+web/node_modules/
+web/.next/
+web/out/
+web/.env.local
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Tests
+.pytest_cache/
+.coverage
+htmlcov/
+
+# mypy
+.mypy_cache/
+
+# ruff
+.ruff_cache/

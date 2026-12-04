@@ -1,0 +1,116 @@
+"""内置权限目录——**本文件由脚本生成，请勿手工修改**。
+
+数据来源：agent-desk 的 ``internal/pkg/constants/auth.go``。
+重新生成命令：``uv run python scripts/gen_permissions.py``。
+"""
+
+from __future__ import annotations
+
+from typing import Any
+
+#: 有序的权限定义。``code`` 会被前端存进会话，用于与 ``requiredPermission`` 比对；
+#: ``apiPath``/``method`` 标明该权限守卫的是哪个接口。
+PERMISSIONS: tuple[dict[str, Any], ...] = (
+    {"code": "user.view", "name": "查看用户", "type": "api", "groupName": "user", "method": "ANY", "apiPath": "/api/dashboard/user/list", "sortNo": 10},
+    {"code": "user.create", "name": "创建用户", "type": "api", "groupName": "user", "method": "POST", "apiPath": "/api/dashboard/user/create", "sortNo": 20},
+    {"code": "user.update", "name": "更新用户", "type": "api", "groupName": "user", "method": "POST", "apiPath": "/api/dashboard/user/update", "sortNo": 30},
+    {"code": "user.delete", "name": "删除用户", "type": "api", "groupName": "user", "method": "POST", "apiPath": "/api/dashboard/user/delete", "sortNo": 40},
+    {"code": "user.assignRole", "name": "分配用户角色", "type": "api", "groupName": "user", "method": "POST", "apiPath": "/api/dashboard/user/assign_role", "sortNo": 50},
+    {"code": "role.view", "name": "查看角色", "type": "api", "groupName": "role", "method": "ANY", "apiPath": "/api/dashboard/role/list", "sortNo": 110},
+    {"code": "role.create", "name": "创建角色", "type": "api", "groupName": "role", "method": "POST", "apiPath": "/api/dashboard/role/create", "sortNo": 120},
+    {"code": "role.update", "name": "更新角色", "type": "api", "groupName": "role", "method": "POST", "apiPath": "/api/dashboard/role/update", "sortNo": 130},
+    {"code": "role.delete", "name": "删除角色", "type": "api", "groupName": "role", "method": "POST", "apiPath": "/api/dashboard/role/delete", "sortNo": 140},
+    {"code": "role.assignPermission", "name": "分配角色权限", "type": "api", "groupName": "role", "method": "POST", "apiPath": "/api/dashboard/role/assign_permission", "sortNo": 150},
+    {"code": "permission.view", "name": "查看权限", "type": "api", "groupName": "permission", "method": "ANY", "apiPath": "/api/dashboard/permission/list", "sortNo": 210},
+    {"code": "permission.sync", "name": "同步权限", "type": "api", "groupName": "permission", "method": "POST", "apiPath": "/api/dashboard/permission/sync", "sortNo": 220},
+    {"code": "session.view", "name": "查看会话", "type": "api", "groupName": "session", "method": "ANY", "apiPath": "/api/dashboard/session/list", "sortNo": 310},
+    {"code": "session.revoke", "name": "踢除会话", "type": "api", "groupName": "session", "method": "POST", "apiPath": "/api/dashboard/session/revoke", "sortNo": 320},
+    {"code": "conversation.view", "name": "查看会话", "type": "api", "groupName": "conversation", "method": "ANY", "apiPath": "/api/dashboard/conversation/list", "sortNo": 410},
+    {"code": "conversation.assign", "name": "分配会话", "type": "api", "groupName": "conversation", "method": "POST", "apiPath": "/api/dashboard/conversation/assign", "sortNo": 430},
+    {"code": "conversation.transfer", "name": "转接会话", "type": "api", "groupName": "conversation", "method": "POST", "apiPath": "/api/dashboard/conversation/transfer", "sortNo": 440},
+    {"code": "conversation.close", "name": "关闭会话", "type": "api", "groupName": "conversation", "method": "POST", "apiPath": "/api/dashboard/conversation/close", "sortNo": 450},
+    {"code": "conversation.send", "name": "发送会话消息", "type": "api", "groupName": "conversation", "method": "POST", "apiPath": "/api/dashboard/conversation/send_message", "sortNo": 460},
+    {"code": "conversation.tag", "name": "管理会话标签", "type": "api", "groupName": "conversation", "method": "POST", "apiPath": "/api/dashboard/conversation/add_tag", "sortNo": 470},
+    {"code": "conversation.handover", "name": "处理会话交接", "type": "api", "groupName": "conversation", "method": "ANY", "apiPath": "/api/dashboard/conversation/handover_list", "sortNo": 480},
+    {"code": "conversation.recycle", "name": "回收会话", "type": "api", "groupName": "conversation", "method": "POST", "apiPath": "/api/dashboard/conversation/recycle", "sortNo": 490},
+    {"code": "conversation.linkCustomer", "name": "关联会话客户", "type": "api", "groupName": "conversation", "method": "POST", "apiPath": "/api/dashboard/conversation/link_customer", "sortNo": 495},
+    {"code": "ticket.view", "name": "查看工单", "type": "api", "groupName": "ticket", "method": "ANY", "apiPath": "/api/dashboard/ticket/list", "sortNo": 500},
+    {"code": "ticket.create", "name": "创建工单", "type": "api", "groupName": "ticket", "method": "POST", "apiPath": "/api/dashboard/ticket/create", "sortNo": 510},
+    {"code": "ticket.update", "name": "更新工单", "type": "api", "groupName": "ticket", "method": "POST", "apiPath": "/api/dashboard/ticket/update", "sortNo": 520},
+    {"code": "ticket.assign", "name": "指派工单", "type": "api", "groupName": "ticket", "method": "POST", "apiPath": "/api/dashboard/ticket/assign", "sortNo": 530},
+    {"code": "ticket.changeStatus", "name": "变更工单状态", "type": "api", "groupName": "ticket", "method": "POST", "apiPath": "/api/dashboard/ticket/change_status", "sortNo": 540},
+    {"code": "ticket.progress", "name": "更新工单进展", "type": "api", "groupName": "ticket", "method": "POST", "apiPath": "/api/dashboard/ticket/progress/create", "sortNo": 550},
+    {"code": "notification.view", "name": "查看通知", "type": "api", "groupName": "notification", "method": "ANY", "apiPath": "/api/dashboard/notification/list", "sortNo": 680},
+    {"code": "notification.update", "name": "更新通知", "type": "api", "groupName": "notification", "method": "POST", "apiPath": "/api/dashboard/notification/mark_read", "sortNo": 690},
+    {"code": "quickReply.view", "name": "查看快捷回复", "type": "api", "groupName": "quickReply", "method": "ANY", "apiPath": "/api/dashboard/quick-reply/list", "sortNo": 610},
+    {"code": "quickReply.create", "name": "创建快捷回复", "type": "api", "groupName": "quickReply", "method": "POST", "apiPath": "/api/dashboard/quick-reply/create", "sortNo": 620},
+    {"code": "quickReply.update", "name": "更新快捷回复", "type": "api", "groupName": "quickReply", "method": "POST", "apiPath": "/api/dashboard/quick-reply/update", "sortNo": 630},
+    {"code": "quickReply.delete", "name": "删除快捷回复", "type": "api", "groupName": "quickReply", "method": "POST", "apiPath": "/api/dashboard/quick-reply/delete", "sortNo": 640},
+    {"code": "tag.view", "name": "查看标签", "type": "api", "groupName": "tag", "method": "ANY", "apiPath": "/api/dashboard/tag/list", "sortNo": 550},
+    {"code": "tag.create", "name": "创建标签", "type": "api", "groupName": "tag", "method": "POST", "apiPath": "/api/dashboard/tag/create", "sortNo": 560},
+    {"code": "tag.update", "name": "更新标签", "type": "api", "groupName": "tag", "method": "POST", "apiPath": "/api/dashboard/tag/update", "sortNo": 570},
+    {"code": "tag.delete", "name": "删除标签", "type": "api", "groupName": "tag", "method": "POST", "apiPath": "/api/dashboard/tag/delete", "sortNo": 580},
+    {"code": "company.view", "name": "查看公司", "type": "api", "groupName": "company", "method": "ANY", "apiPath": "/api/dashboard/company/list", "sortNo": 590},
+    {"code": "company.create", "name": "创建公司", "type": "api", "groupName": "company", "method": "POST", "apiPath": "/api/dashboard/company/create", "sortNo": 600},
+    {"code": "company.update", "name": "更新公司", "type": "api", "groupName": "company", "method": "POST", "apiPath": "/api/dashboard/company/update", "sortNo": 610},
+    {"code": "company.delete", "name": "删除公司", "type": "api", "groupName": "company", "method": "POST", "apiPath": "/api/dashboard/company/delete", "sortNo": 620},
+    {"code": "channel.view", "name": "查看接入渠道", "type": "api", "groupName": "channel", "method": "ANY", "apiPath": "/api/dashboard/channel/list", "sortNo": 625},
+    {"code": "channel.create", "name": "创建接入渠道", "type": "api", "groupName": "channel", "method": "POST", "apiPath": "/api/dashboard/channel/create", "sortNo": 626},
+    {"code": "channel.update", "name": "更新接入渠道", "type": "api", "groupName": "channel", "method": "POST", "apiPath": "/api/dashboard/channel/update", "sortNo": 627},
+    {"code": "channel.delete", "name": "删除接入渠道", "type": "api", "groupName": "channel", "method": "POST", "apiPath": "/api/dashboard/channel/delete", "sortNo": 628},
+    {"code": "customer.view", "name": "查看客户", "type": "api", "groupName": "customer", "method": "POST", "apiPath": "/api/dashboard/customer/list", "sortNo": 630},
+    {"code": "customer.create", "name": "创建客户", "type": "api", "groupName": "customer", "method": "POST", "apiPath": "/api/dashboard/customer/create", "sortNo": 640},
+    {"code": "customer.update", "name": "更新客户", "type": "api", "groupName": "customer", "method": "POST", "apiPath": "/api/dashboard/customer/update", "sortNo": 650},
+    {"code": "customer.delete", "name": "删除客户", "type": "api", "groupName": "customer", "method": "POST", "apiPath": "/api/dashboard/customer/delete", "sortNo": 660},
+    {"code": "agent.view", "name": "查看客服", "type": "api", "groupName": "agent", "method": "ANY", "apiPath": "/api/dashboard/agent/list", "sortNo": 610},
+    {"code": "agent.create", "name": "创建客服", "type": "api", "groupName": "agent", "method": "POST", "apiPath": "/api/dashboard/agent/create", "sortNo": 620},
+    {"code": "agent.update", "name": "更新客服", "type": "api", "groupName": "agent", "method": "POST", "apiPath": "/api/dashboard/agent/update", "sortNo": 630},
+    {"code": "agent.delete", "name": "删除客服", "type": "api", "groupName": "agent", "method": "POST", "apiPath": "/api/dashboard/agent/delete", "sortNo": 640},
+    {"code": "agent.updateStatus", "name": "更新客服状态", "type": "api", "groupName": "agent", "method": "POST", "apiPath": "/api/dashboard/agent/update_status", "sortNo": 650},
+    {"code": "agent.config", "name": "配置客服服务规则", "type": "api", "groupName": "agent", "method": "POST", "apiPath": "/api/dashboard/agent/update_service_config", "sortNo": 660},
+    {"code": "agentTeam.view", "name": "查看客服组", "type": "api", "groupName": "agentTeam", "method": "ANY", "apiPath": "/api/dashboard/agent-team/list", "sortNo": 710},
+    {"code": "agentTeam.create", "name": "创建客服组", "type": "api", "groupName": "agentTeam", "method": "POST", "apiPath": "/api/dashboard/agent-team/create", "sortNo": 720},
+    {"code": "agentTeam.update", "name": "更新客服组", "type": "api", "groupName": "agentTeam", "method": "POST", "apiPath": "/api/dashboard/agent-team/update", "sortNo": 730},
+    {"code": "agentTeam.delete", "name": "删除客服组", "type": "api", "groupName": "agentTeam", "method": "POST", "apiPath": "/api/dashboard/agent-team/delete", "sortNo": 740},
+    {"code": "asset.view", "name": "查看文件资源", "type": "api", "groupName": "asset", "method": "ANY", "apiPath": "/api/dashboard/asset/list", "sortNo": 1210},
+    {"code": "asset.create", "name": "上传文件资源", "type": "api", "groupName": "asset", "method": "POST", "apiPath": "/api/dashboard/asset/create", "sortNo": 1220},
+    {"code": "asset.delete", "name": "删除文件资源", "type": "api", "groupName": "asset", "method": "POST", "apiPath": "/api/dashboard/asset/delete", "sortNo": 1230},
+    {"code": "aiAgent.view", "name": "查看 AI Agent", "type": "api", "groupName": "aiAgent", "method": "ANY", "apiPath": "/api/dashboard/ai-agent/list", "sortNo": 1310},
+    {"code": "aiAgent.create", "name": "创建 AI Agent", "type": "api", "groupName": "aiAgent", "method": "POST", "apiPath": "/api/dashboard/ai-agent/create", "sortNo": 1320},
+    {"code": "aiAgent.update", "name": "更新 AI Agent", "type": "api", "groupName": "aiAgent", "method": "POST", "apiPath": "/api/dashboard/ai-agent/update", "sortNo": 1330},
+    {"code": "aiAgent.delete", "name": "删除 AI Agent", "type": "api", "groupName": "aiAgent", "method": "POST", "apiPath": "/api/dashboard/ai-agent/delete", "sortNo": 1340},
+    {"code": "aiConfig.view", "name": "查看 AI 配置", "type": "api", "groupName": "aiConfig", "method": "ANY", "apiPath": "/api/dashboard/ai-config/list", "sortNo": 1390},
+    {"code": "aiConfig.create", "name": "创建 AI 配置", "type": "api", "groupName": "aiConfig", "method": "POST", "apiPath": "/api/dashboard/ai-config/create", "sortNo": 1400},
+    {"code": "aiConfig.update", "name": "更新 AI 配置", "type": "api", "groupName": "aiConfig", "method": "POST", "apiPath": "/api/dashboard/ai-config/update", "sortNo": 1410},
+    {"code": "aiConfig.delete", "name": "删除 AI 配置", "type": "api", "groupName": "aiConfig", "method": "POST", "apiPath": "/api/dashboard/ai-config/delete", "sortNo": 1420},
+    {"code": "knowledgeBase.view", "name": "查看知识库", "type": "api", "groupName": "knowledgeBase", "method": "ANY", "apiPath": "/api/dashboard/knowledge-base/list", "sortNo": 1410},
+    {"code": "knowledgeBase.create", "name": "创建知识库", "type": "api", "groupName": "knowledgeBase", "method": "POST", "apiPath": "/api/dashboard/knowledge-base/create", "sortNo": 1420},
+    {"code": "knowledgeBase.update", "name": "更新知识库", "type": "api", "groupName": "knowledgeBase", "method": "POST", "apiPath": "/api/dashboard/knowledge-base/update", "sortNo": 1430},
+    {"code": "knowledgeBase.delete", "name": "删除知识库", "type": "api", "groupName": "knowledgeBase", "method": "POST", "apiPath": "/api/dashboard/knowledge-base/delete", "sortNo": 1440},
+    {"code": "knowledgeDocument.view", "name": "查看知识文档", "type": "api", "groupName": "knowledgeDocument", "method": "ANY", "apiPath": "/api/dashboard/knowledge-document/list", "sortNo": 1510},
+    {"code": "knowledgeDocument.create", "name": "创建知识文档", "type": "api", "groupName": "knowledgeDocument", "method": "POST", "apiPath": "/api/dashboard/knowledge-document/create", "sortNo": 1520},
+    {"code": "knowledgeDocument.update", "name": "更新知识文档", "type": "api", "groupName": "knowledgeDocument", "method": "POST", "apiPath": "/api/dashboard/knowledge-document/update", "sortNo": 1530},
+    {"code": "knowledgeDocument.delete", "name": "删除知识文档", "type": "api", "groupName": "knowledgeDocument", "method": "POST", "apiPath": "/api/dashboard/knowledge-document/delete", "sortNo": 1540},
+    {"code": "knowledgeFAQ.view", "name": "查看知识FAQ", "type": "api", "groupName": "knowledgeFAQ", "method": "ANY", "apiPath": "/api/dashboard/knowledge-faq/list", "sortNo": 1550},
+    {"code": "knowledgeFAQ.create", "name": "创建知识FAQ", "type": "api", "groupName": "knowledgeFAQ", "method": "POST", "apiPath": "/api/dashboard/knowledge-faq/create", "sortNo": 1560},
+    {"code": "knowledgeFAQ.update", "name": "更新知识FAQ", "type": "api", "groupName": "knowledgeFAQ", "method": "POST", "apiPath": "/api/dashboard/knowledge-faq/update", "sortNo": 1570},
+    {"code": "knowledgeFAQ.delete", "name": "删除知识FAQ", "type": "api", "groupName": "knowledgeFAQ", "method": "POST", "apiPath": "/api/dashboard/knowledge-faq/delete", "sortNo": 1580},
+    {"code": "skillDefinition.view", "name": "查看技能定义", "type": "api", "groupName": "skillDefinition", "method": "ANY", "apiPath": "/api/dashboard/skill-definition/list", "sortNo": 1610},
+    {"code": "skillDefinition.create", "name": "创建技能定义", "type": "api", "groupName": "skillDefinition", "method": "POST", "apiPath": "/api/dashboard/skill-definition/create", "sortNo": 1620},
+    {"code": "skillDefinition.update", "name": "更新技能定义", "type": "api", "groupName": "skillDefinition", "method": "POST", "apiPath": "/api/dashboard/skill-definition/update", "sortNo": 1630},
+    {"code": "skillDefinition.delete", "name": "删除技能定义", "type": "api", "groupName": "skillDefinition", "method": "POST", "apiPath": "/api/dashboard/skill-definition/delete", "sortNo": 1640},
+    {"code": "mcp.view", "name": "查看MCP调试信息", "type": "api", "groupName": "mcp", "method": "POST", "apiPath": "/api/dashboard/mcp/list_tools", "sortNo": 1710},
+    {"code": "mcp.call", "name": "调用MCP工具", "type": "api", "groupName": "mcp", "method": "POST", "apiPath": "/api/dashboard/mcp/call_tool", "sortNo": 1720},
+)
+
+#: 角色码 → 已授予的权限码（``super_admin`` 覆盖整个目录）。
+ROLE_PERMISSIONS: dict[str, tuple[str, ...]] = {
+    "super_admin": tuple(p["code"] for p in PERMISSIONS),
+    "admin": ("user.view", "user.create", "user.update", "user.assignRole", "role.view", "role.create", "role.update", "role.assignPermission", "permission.view", "permission.sync", "session.view", "session.revoke", "conversation.view", "conversation.assign", "conversation.transfer", "conversation.close", "conversation.send", "conversation.tag", "conversation.handover", "conversation.recycle", "conversation.linkCustomer", "ticket.view", "ticket.create", "ticket.update", "ticket.assign", "ticket.changeStatus", "ticket.progress", "notification.view", "notification.update", "quickReply.view", "quickReply.create", "quickReply.update", "quickReply.delete", "tag.view", "tag.create", "tag.update", "tag.delete", "company.view", "company.create", "company.update", "company.delete", "channel.view", "channel.create", "channel.update", "channel.delete", "customer.view", "customer.create", "customer.update", "customer.delete", "agent.view", "agent.create", "agent.update", "agent.delete", "agent.updateStatus", "agent.config", "agentTeam.view", "agentTeam.create", "agentTeam.update", "agentTeam.delete", "asset.view", "asset.create", "asset.delete", "aiAgent.view", "aiAgent.create", "aiAgent.update", "aiAgent.delete", "aiConfig.view", "aiConfig.create", "aiConfig.update", "aiConfig.delete", "skillDefinition.view", "skillDefinition.create", "skillDefinition.update", "skillDefinition.delete",),
+    "cs_team_leader": ("user.view", "role.view", "permission.view", "session.view", "conversation.view", "conversation.close", "conversation.send", "conversation.tag", "conversation.handover", "conversation.recycle", "conversation.linkCustomer", "ticket.view", "ticket.create", "ticket.update", "ticket.assign", "ticket.changeStatus", "ticket.progress", "notification.view", "notification.update", "quickReply.view", "quickReply.create", "quickReply.update", "quickReply.delete", "tag.view", "tag.create", "tag.update", "tag.delete", "company.view", "channel.view", "channel.create", "channel.update", "customer.view", "customer.create", "customer.update", "agent.view", "agent.update", "agentTeam.view", "asset.view", "asset.create", "asset.delete", "aiAgent.view", "aiAgent.create", "aiAgent.update", "aiConfig.view", "skillDefinition.view", "skillDefinition.create", "skillDefinition.update",),
+    "cs_user": ("user.view", "role.view", "permission.view", "conversation.view", "ticket.view", "ticket.create", "ticket.assign", "ticket.changeStatus", "ticket.progress", "notification.view", "notification.update", "quickReply.view", "tag.view", "company.view", "channel.view", "customer.view", "asset.view", "agent.view", "agentTeam.view", "aiAgent.view", "aiConfig.view", "skillDefinition.view",),
+}
+
+PERMISSION_BY_CODE: dict[str, dict[str, Any]] = {
+    p["code"]: p for p in PERMISSIONS
+}

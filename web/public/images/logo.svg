@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" role="img" aria-label="栖光生活 LUMIHOME AI 客服">
+  <rect width="64" height="64" rx="16" fill="#141413"/>
+  <rect x="2" y="2" width="60" height="60" rx="14" stroke="#F59E0B" stroke-opacity="0.35" stroke-width="2"/>
+  <path d="M32 13C34.2 24.4 39.6 29.8 51 32C39.6 34.2 34.2 39.6 32 51C29.8 39.6 24.4 34.2 13 32C24.4 29.8 29.8 24.4 32 13Z" fill="#F59E0B"/>
+  <circle cx="47.5" cy="17.5" r="3" fill="#FDE68A"/>
+</svg>
